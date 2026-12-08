@@ -19,7 +19,14 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ShellDashboardRouteImport } from './routes/_shell/dashboard'
+import { Route as ShellProductsRouteImport } from './routes/_shell/products'
 import { Route as ShellScannerRouteImport } from './routes/_shell/scanner'
+import { Route as PShareIdRouteImport } from './routes/p/$shareId'
+import { Route as ShellAnalysisProductIdRouteImport } from './routes/_shell/analysis/$productId'
+import { Route as ShellFuturescoreProductIdRouteImport } from './routes/_shell/futurescore/$productId'
+import { Route as ShellPassportIndexRouteImport } from './routes/_shell/passport/index'
+import { Route as ShellPassportProductIdRouteImport } from './routes/_shell/passport/$productId'
+import { Route as ShellRecommendationProductIdRouteImport } from './routes/_shell/recommendation/$productId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,11 +77,48 @@ const ShellDashboardRoute = ShellDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => ShellRoute,
 } as any)
+const ShellProductsRoute = ShellProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => ShellRoute,
+} as any)
 const ShellScannerRoute = ShellScannerRouteImport.update({
   id: '/scanner',
   path: '/scanner',
   getParentRoute: () => ShellRoute,
 } as any)
+const PShareIdRoute = PShareIdRouteImport.update({
+  id: '/p/$shareId',
+  path: '/p/$shareId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShellAnalysisProductIdRoute = ShellAnalysisProductIdRouteImport.update({
+  id: '/analysis/$productId',
+  path: '/analysis/$productId',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellFuturescoreProductIdRoute =
+  ShellFuturescoreProductIdRouteImport.update({
+    id: '/futurescore/$productId',
+    path: '/futurescore/$productId',
+    getParentRoute: () => ShellRoute,
+  } as any)
+const ShellPassportIndexRoute = ShellPassportIndexRouteImport.update({
+  id: '/passport/',
+  path: '/passport/',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellPassportProductIdRoute = ShellPassportProductIdRouteImport.update({
+  id: '/passport/$productId',
+  path: '/passport/$productId',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellRecommendationProductIdRoute =
+  ShellRecommendationProductIdRouteImport.update({
+    id: '/recommendation/$productId',
+    path: '/recommendation/$productId',
+    getParentRoute: () => ShellRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -86,7 +130,14 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/dashboard': typeof ShellDashboardRoute
+  '/products': typeof ShellProductsRoute
   '/scanner': typeof ShellScannerRoute
+  '/p/$shareId': typeof PShareIdRoute
+  '/analysis/$productId': typeof ShellAnalysisProductIdRoute
+  '/futurescore/$productId': typeof ShellFuturescoreProductIdRoute
+  '/passport/$productId': typeof ShellPassportProductIdRoute
+  '/recommendation/$productId': typeof ShellRecommendationProductIdRoute
+  '/passport/': typeof ShellPassportIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -98,7 +149,14 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/dashboard': typeof ShellDashboardRoute
+  '/products': typeof ShellProductsRoute
   '/scanner': typeof ShellScannerRoute
+  '/p/$shareId': typeof PShareIdRoute
+  '/analysis/$productId': typeof ShellAnalysisProductIdRoute
+  '/futurescore/$productId': typeof ShellFuturescoreProductIdRoute
+  '/passport/$productId': typeof ShellPassportProductIdRoute
+  '/recommendation/$productId': typeof ShellRecommendationProductIdRoute
+  '/passport': typeof ShellPassportIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -112,7 +170,14 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/_shell/dashboard': typeof ShellDashboardRoute
+  '/_shell/products': typeof ShellProductsRoute
   '/_shell/scanner': typeof ShellScannerRoute
+  '/p/$shareId': typeof PShareIdRoute
+  '/_shell/analysis/$productId': typeof ShellAnalysisProductIdRoute
+  '/_shell/futurescore/$productId': typeof ShellFuturescoreProductIdRoute
+  '/_shell/passport/$productId': typeof ShellPassportProductIdRoute
+  '/_shell/recommendation/$productId': typeof ShellRecommendationProductIdRoute
+  '/_shell/passport/': typeof ShellPassportIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -126,7 +191,14 @@ export interface FileRouteTypes {
     | '/signup'
     | '/terms'
     | '/dashboard'
+    | '/products'
     | '/scanner'
+    | '/p/$shareId'
+    | '/analysis/$productId'
+    | '/futurescore/$productId'
+    | '/passport/$productId'
+    | '/recommendation/$productId'
+    | '/passport/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -138,7 +210,14 @@ export interface FileRouteTypes {
     | '/signup'
     | '/terms'
     | '/dashboard'
+    | '/products'
     | '/scanner'
+    | '/p/$shareId'
+    | '/analysis/$productId'
+    | '/futurescore/$productId'
+    | '/passport/$productId'
+    | '/recommendation/$productId'
+    | '/passport'
   id:
     | '__root__'
     | '/'
@@ -151,7 +230,14 @@ export interface FileRouteTypes {
     | '/signup'
     | '/terms'
     | '/_shell/dashboard'
+    | '/_shell/products'
     | '/_shell/scanner'
+    | '/p/$shareId'
+    | '/_shell/analysis/$productId'
+    | '/_shell/futurescore/$productId'
+    | '/_shell/passport/$productId'
+    | '/_shell/recommendation/$productId'
+    | '/_shell/passport/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -164,6 +250,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
   TermsRoute: typeof TermsRoute
+  PShareIdRoute: typeof PShareIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -238,6 +325,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellDashboardRouteImport
       parentRoute: typeof ShellRoute
     }
+    '/_shell/products': {
+      id: '/_shell/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ShellProductsRouteImport
+      parentRoute: typeof ShellRoute
+    }
     '/_shell/scanner': {
       id: '/_shell/scanner'
       path: '/scanner'
@@ -245,17 +339,71 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellScannerRouteImport
       parentRoute: typeof ShellRoute
     }
+    '/p/$shareId': {
+      id: '/p/$shareId'
+      path: '/p/$shareId'
+      fullPath: '/p/$shareId'
+      preLoaderRoute: typeof PShareIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_shell/analysis/$productId': {
+      id: '/_shell/analysis/$productId'
+      path: '/analysis/$productId'
+      fullPath: '/analysis/$productId'
+      preLoaderRoute: typeof ShellAnalysisProductIdRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/futurescore/$productId': {
+      id: '/_shell/futurescore/$productId'
+      path: '/futurescore/$productId'
+      fullPath: '/futurescore/$productId'
+      preLoaderRoute: typeof ShellFuturescoreProductIdRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/passport/': {
+      id: '/_shell/passport/'
+      path: '/passport'
+      fullPath: '/passport/'
+      preLoaderRoute: typeof ShellPassportIndexRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/passport/$productId': {
+      id: '/_shell/passport/$productId'
+      path: '/passport/$productId'
+      fullPath: '/passport/$productId'
+      preLoaderRoute: typeof ShellPassportProductIdRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/recommendation/$productId': {
+      id: '/_shell/recommendation/$productId'
+      path: '/recommendation/$productId'
+      fullPath: '/recommendation/$productId'
+      preLoaderRoute: typeof ShellRecommendationProductIdRouteImport
+      parentRoute: typeof ShellRoute
+    }
   }
 }
 
 interface ShellRouteChildren {
   ShellDashboardRoute: typeof ShellDashboardRoute
+  ShellProductsRoute: typeof ShellProductsRoute
   ShellScannerRoute: typeof ShellScannerRoute
+  ShellAnalysisProductIdRoute: typeof ShellAnalysisProductIdRoute
+  ShellFuturescoreProductIdRoute: typeof ShellFuturescoreProductIdRoute
+  ShellPassportProductIdRoute: typeof ShellPassportProductIdRoute
+  ShellRecommendationProductIdRoute: typeof ShellRecommendationProductIdRoute
+  ShellPassportIndexRoute: typeof ShellPassportIndexRoute
 }
 
 const ShellRouteChildren: ShellRouteChildren = {
   ShellDashboardRoute: ShellDashboardRoute,
+  ShellProductsRoute: ShellProductsRoute,
   ShellScannerRoute: ShellScannerRoute,
+  ShellAnalysisProductIdRoute: ShellAnalysisProductIdRoute,
+  ShellFuturescoreProductIdRoute: ShellFuturescoreProductIdRoute,
+  ShellPassportProductIdRoute: ShellPassportProductIdRoute,
+  ShellRecommendationProductIdRoute: ShellRecommendationProductIdRoute,
+  ShellPassportIndexRoute: ShellPassportIndexRoute,
 }
 
 const ShellRouteWithChildren = ShellRoute._addFileChildren(ShellRouteChildren)
@@ -270,6 +418,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
   TermsRoute: TermsRoute,
+  PShareIdRoute: PShareIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
