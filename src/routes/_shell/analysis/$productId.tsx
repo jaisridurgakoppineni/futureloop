@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { ArrowLeft, BarChart3, Pencil, Save } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -33,6 +33,7 @@ function Analysis() {
   const [saving, setSaving] = useState(false);
   if (store.isLoading) return <LoadingBlock />;
   if (!product) return <MissingProduct />;
+  if (product.isDraft) return <Navigate to="/scanner" search={{ id: product.id }} replace />;
 
   const result = calculateFutureScore(product);
   const repair = result.options.find((o) => o.id === "repair");

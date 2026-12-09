@@ -19,8 +19,12 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ShellDashboardRouteImport } from './routes/_shell/dashboard'
+import { Route as ShellDonateRecycleRouteImport } from './routes/_shell/donate-recycle'
+import { Route as ShellImpactRouteImport } from './routes/_shell/impact'
 import { Route as ShellProductsRouteImport } from './routes/_shell/products'
+import { Route as ShellRepairRouteImport } from './routes/_shell/repair'
 import { Route as ShellScannerRouteImport } from './routes/_shell/scanner'
+import { Route as ShellSettingsRouteImport } from './routes/_shell/settings'
 import { Route as PShareIdRouteImport } from './routes/p/$shareId'
 import { Route as ShellAnalysisProductIdRouteImport } from './routes/_shell/analysis/$productId'
 import { Route as ShellFuturescoreProductIdRouteImport } from './routes/_shell/futurescore/$productId'
@@ -77,14 +81,34 @@ const ShellDashboardRoute = ShellDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => ShellRoute,
 } as any)
+const ShellDonateRecycleRoute = ShellDonateRecycleRouteImport.update({
+  id: '/donate-recycle',
+  path: '/donate-recycle',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellImpactRoute = ShellImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
+  getParentRoute: () => ShellRoute,
+} as any)
 const ShellProductsRoute = ShellProductsRouteImport.update({
   id: '/products',
   path: '/products',
   getParentRoute: () => ShellRoute,
 } as any)
+const ShellRepairRoute = ShellRepairRouteImport.update({
+  id: '/repair',
+  path: '/repair',
+  getParentRoute: () => ShellRoute,
+} as any)
 const ShellScannerRoute = ShellScannerRouteImport.update({
   id: '/scanner',
   path: '/scanner',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellSettingsRoute = ShellSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => ShellRoute,
 } as any)
 const PShareIdRoute = PShareIdRouteImport.update({
@@ -130,8 +154,12 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/dashboard': typeof ShellDashboardRoute
+  '/donate-recycle': typeof ShellDonateRecycleRoute
+  '/impact': typeof ShellImpactRoute
   '/products': typeof ShellProductsRoute
+  '/repair': typeof ShellRepairRoute
   '/scanner': typeof ShellScannerRoute
+  '/settings': typeof ShellSettingsRoute
   '/p/$shareId': typeof PShareIdRoute
   '/analysis/$productId': typeof ShellAnalysisProductIdRoute
   '/futurescore/$productId': typeof ShellFuturescoreProductIdRoute
@@ -149,8 +177,12 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/dashboard': typeof ShellDashboardRoute
+  '/donate-recycle': typeof ShellDonateRecycleRoute
+  '/impact': typeof ShellImpactRoute
   '/products': typeof ShellProductsRoute
+  '/repair': typeof ShellRepairRoute
   '/scanner': typeof ShellScannerRoute
+  '/settings': typeof ShellSettingsRoute
   '/p/$shareId': typeof PShareIdRoute
   '/analysis/$productId': typeof ShellAnalysisProductIdRoute
   '/futurescore/$productId': typeof ShellFuturescoreProductIdRoute
@@ -170,8 +202,12 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/_shell/dashboard': typeof ShellDashboardRoute
+  '/_shell/donate-recycle': typeof ShellDonateRecycleRoute
+  '/_shell/impact': typeof ShellImpactRoute
   '/_shell/products': typeof ShellProductsRoute
+  '/_shell/repair': typeof ShellRepairRoute
   '/_shell/scanner': typeof ShellScannerRoute
+  '/_shell/settings': typeof ShellSettingsRoute
   '/p/$shareId': typeof PShareIdRoute
   '/_shell/analysis/$productId': typeof ShellAnalysisProductIdRoute
   '/_shell/futurescore/$productId': typeof ShellFuturescoreProductIdRoute
@@ -191,8 +227,12 @@ export interface FileRouteTypes {
     | '/signup'
     | '/terms'
     | '/dashboard'
+    | '/donate-recycle'
+    | '/impact'
     | '/products'
+    | '/repair'
     | '/scanner'
+    | '/settings'
     | '/p/$shareId'
     | '/analysis/$productId'
     | '/futurescore/$productId'
@@ -210,8 +250,12 @@ export interface FileRouteTypes {
     | '/signup'
     | '/terms'
     | '/dashboard'
+    | '/donate-recycle'
+    | '/impact'
     | '/products'
+    | '/repair'
     | '/scanner'
+    | '/settings'
     | '/p/$shareId'
     | '/analysis/$productId'
     | '/futurescore/$productId'
@@ -230,8 +274,12 @@ export interface FileRouteTypes {
     | '/signup'
     | '/terms'
     | '/_shell/dashboard'
+    | '/_shell/donate-recycle'
+    | '/_shell/impact'
     | '/_shell/products'
+    | '/_shell/repair'
     | '/_shell/scanner'
+    | '/_shell/settings'
     | '/p/$shareId'
     | '/_shell/analysis/$productId'
     | '/_shell/futurescore/$productId'
@@ -325,6 +373,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellDashboardRouteImport
       parentRoute: typeof ShellRoute
     }
+    '/_shell/donate-recycle': {
+      id: '/_shell/donate-recycle'
+      path: '/donate-recycle'
+      fullPath: '/donate-recycle'
+      preLoaderRoute: typeof ShellDonateRecycleRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/impact': {
+      id: '/_shell/impact'
+      path: '/impact'
+      fullPath: '/impact'
+      preLoaderRoute: typeof ShellImpactRouteImport
+      parentRoute: typeof ShellRoute
+    }
     '/_shell/products': {
       id: '/_shell/products'
       path: '/products'
@@ -332,11 +394,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellProductsRouteImport
       parentRoute: typeof ShellRoute
     }
+    '/_shell/repair': {
+      id: '/_shell/repair'
+      path: '/repair'
+      fullPath: '/repair'
+      preLoaderRoute: typeof ShellRepairRouteImport
+      parentRoute: typeof ShellRoute
+    }
     '/_shell/scanner': {
       id: '/_shell/scanner'
       path: '/scanner'
       fullPath: '/scanner'
       preLoaderRoute: typeof ShellScannerRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/settings': {
+      id: '/_shell/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof ShellSettingsRouteImport
       parentRoute: typeof ShellRoute
     }
     '/p/$shareId': {
@@ -386,8 +462,12 @@ declare module '@tanstack/react-router' {
 
 interface ShellRouteChildren {
   ShellDashboardRoute: typeof ShellDashboardRoute
+  ShellDonateRecycleRoute: typeof ShellDonateRecycleRoute
+  ShellImpactRoute: typeof ShellImpactRoute
   ShellProductsRoute: typeof ShellProductsRoute
+  ShellRepairRoute: typeof ShellRepairRoute
   ShellScannerRoute: typeof ShellScannerRoute
+  ShellSettingsRoute: typeof ShellSettingsRoute
   ShellAnalysisProductIdRoute: typeof ShellAnalysisProductIdRoute
   ShellFuturescoreProductIdRoute: typeof ShellFuturescoreProductIdRoute
   ShellPassportProductIdRoute: typeof ShellPassportProductIdRoute
@@ -397,8 +477,12 @@ interface ShellRouteChildren {
 
 const ShellRouteChildren: ShellRouteChildren = {
   ShellDashboardRoute: ShellDashboardRoute,
+  ShellDonateRecycleRoute: ShellDonateRecycleRoute,
+  ShellImpactRoute: ShellImpactRoute,
   ShellProductsRoute: ShellProductsRoute,
+  ShellRepairRoute: ShellRepairRoute,
   ShellScannerRoute: ShellScannerRoute,
+  ShellSettingsRoute: ShellSettingsRoute,
   ShellAnalysisProductIdRoute: ShellAnalysisProductIdRoute,
   ShellFuturescoreProductIdRoute: ShellFuturescoreProductIdRoute,
   ShellPassportProductIdRoute: ShellPassportProductIdRoute,

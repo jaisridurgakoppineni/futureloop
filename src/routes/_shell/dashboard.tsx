@@ -90,7 +90,7 @@ function Dashboard() {
             <ul className="divide-y divide-border">
               {products.slice(0, 5).map((p) => (
                 <li key={p.id}>
-                  <Link to={p.isDraft ? "/scanner" : "/analysis/$productId"} params={{ productId: p.id }} search={p.isDraft ? { id: p.id } : {}} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-2.5 hover:opacity-80">
+                  <Link to="/analysis/$productId" params={{ productId: p.id }} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-2.5 hover:opacity-80">
                     <ProductImage src={p.imageUrl} alt={p.name} className="size-12 rounded-lg" />
                     <span className="min-w-0">
                       <span className="block truncate font-medium">{p.name || "Untitled draft"}</span>
