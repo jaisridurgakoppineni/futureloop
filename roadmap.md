@@ -1,5 +1,7 @@
 # Roadmap
 
-- [ ] Finish app pages: analysis, FutureScore, recommendation, passport, marketplace, repair, donation and recycling, impact, my products, settings
+- [ ] Marketplace: restore the missing pages, show only real saved listings (no sample listings), open listing details
+- [ ] Verification email shows "Screenshot Perfect": change sender/branding to FutureLoop
+- [ ] Persistence tests: accounts, products, images, scores, recommendations survive reload and sign-out/sign-in; report results
 - [ ] Check the main journey in the running app (guest and signed-in)
-- [ ] Replace the contact email (src/lib/site.ts) with the owner's Gmail address — waiting on the address from the user
+- [ ] Contact email (src/lib/site.ts): owner's Gmail address still not supplied — currently a made-up address
