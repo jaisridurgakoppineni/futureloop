@@ -28,6 +28,9 @@ import { Route as ShellSettingsRouteImport } from './routes/_shell/settings'
 import { Route as PShareIdRouteImport } from './routes/p/$shareId'
 import { Route as ShellAnalysisProductIdRouteImport } from './routes/_shell/analysis/$productId'
 import { Route as ShellFuturescoreProductIdRouteImport } from './routes/_shell/futurescore/$productId'
+import { Route as ShellMarketplaceIndexRouteImport } from './routes/_shell/marketplace/index'
+import { Route as ShellMarketplaceListingIdRouteImport } from './routes/_shell/marketplace/$listingId'
+import { Route as ShellMarketplaceNewRouteImport } from './routes/_shell/marketplace/new'
 import { Route as ShellPassportIndexRouteImport } from './routes/_shell/passport/index'
 import { Route as ShellPassportProductIdRouteImport } from './routes/_shell/passport/$productId'
 import { Route as ShellRecommendationProductIdRouteImport } from './routes/_shell/recommendation/$productId'
@@ -127,6 +130,22 @@ const ShellFuturescoreProductIdRoute =
     path: '/futurescore/$productId',
     getParentRoute: () => ShellRoute,
   } as any)
+const ShellMarketplaceIndexRoute = ShellMarketplaceIndexRouteImport.update({
+  id: '/marketplace/',
+  path: '/marketplace/',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellMarketplaceListingIdRoute =
+  ShellMarketplaceListingIdRouteImport.update({
+    id: '/marketplace/$listingId',
+    path: '/marketplace/$listingId',
+    getParentRoute: () => ShellRoute,
+  } as any)
+const ShellMarketplaceNewRoute = ShellMarketplaceNewRouteImport.update({
+  id: '/marketplace/new',
+  path: '/marketplace/new',
+  getParentRoute: () => ShellRoute,
+} as any)
 const ShellPassportIndexRoute = ShellPassportIndexRouteImport.update({
   id: '/passport/',
   path: '/passport/',
@@ -163,8 +182,11 @@ export interface FileRoutesByFullPath {
   '/p/$shareId': typeof PShareIdRoute
   '/analysis/$productId': typeof ShellAnalysisProductIdRoute
   '/futurescore/$productId': typeof ShellFuturescoreProductIdRoute
+  '/marketplace/$listingId': typeof ShellMarketplaceListingIdRoute
+  '/marketplace/new': typeof ShellMarketplaceNewRoute
   '/passport/$productId': typeof ShellPassportProductIdRoute
   '/recommendation/$productId': typeof ShellRecommendationProductIdRoute
+  '/marketplace/': typeof ShellMarketplaceIndexRoute
   '/passport/': typeof ShellPassportIndexRoute
 }
 export interface FileRoutesByTo {
@@ -186,8 +208,11 @@ export interface FileRoutesByTo {
   '/p/$shareId': typeof PShareIdRoute
   '/analysis/$productId': typeof ShellAnalysisProductIdRoute
   '/futurescore/$productId': typeof ShellFuturescoreProductIdRoute
+  '/marketplace/$listingId': typeof ShellMarketplaceListingIdRoute
+  '/marketplace/new': typeof ShellMarketplaceNewRoute
   '/passport/$productId': typeof ShellPassportProductIdRoute
   '/recommendation/$productId': typeof ShellRecommendationProductIdRoute
+  '/marketplace': typeof ShellMarketplaceIndexRoute
   '/passport': typeof ShellPassportIndexRoute
 }
 export interface FileRoutesById {
@@ -211,8 +236,11 @@ export interface FileRoutesById {
   '/p/$shareId': typeof PShareIdRoute
   '/_shell/analysis/$productId': typeof ShellAnalysisProductIdRoute
   '/_shell/futurescore/$productId': typeof ShellFuturescoreProductIdRoute
+  '/_shell/marketplace/$listingId': typeof ShellMarketplaceListingIdRoute
+  '/_shell/marketplace/new': typeof ShellMarketplaceNewRoute
   '/_shell/passport/$productId': typeof ShellPassportProductIdRoute
   '/_shell/recommendation/$productId': typeof ShellRecommendationProductIdRoute
+  '/_shell/marketplace/': typeof ShellMarketplaceIndexRoute
   '/_shell/passport/': typeof ShellPassportIndexRoute
 }
 export interface FileRouteTypes {
@@ -236,8 +264,11 @@ export interface FileRouteTypes {
     | '/p/$shareId'
     | '/analysis/$productId'
     | '/futurescore/$productId'
+    | '/marketplace/$listingId'
+    | '/marketplace/new'
     | '/passport/$productId'
     | '/recommendation/$productId'
+    | '/marketplace/'
     | '/passport/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -259,8 +290,11 @@ export interface FileRouteTypes {
     | '/p/$shareId'
     | '/analysis/$productId'
     | '/futurescore/$productId'
+    | '/marketplace/$listingId'
+    | '/marketplace/new'
     | '/passport/$productId'
     | '/recommendation/$productId'
+    | '/marketplace'
     | '/passport'
   id:
     | '__root__'
@@ -283,8 +317,11 @@ export interface FileRouteTypes {
     | '/p/$shareId'
     | '/_shell/analysis/$productId'
     | '/_shell/futurescore/$productId'
+    | '/_shell/marketplace/$listingId'
+    | '/_shell/marketplace/new'
     | '/_shell/passport/$productId'
     | '/_shell/recommendation/$productId'
+    | '/_shell/marketplace/'
     | '/_shell/passport/'
   fileRoutesById: FileRoutesById
 }
@@ -436,6 +473,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellFuturescoreProductIdRouteImport
       parentRoute: typeof ShellRoute
     }
+    '/_shell/marketplace/': {
+      id: '/_shell/marketplace/'
+      path: '/marketplace'
+      fullPath: '/marketplace/'
+      preLoaderRoute: typeof ShellMarketplaceIndexRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/marketplace/$listingId': {
+      id: '/_shell/marketplace/$listingId'
+      path: '/marketplace/$listingId'
+      fullPath: '/marketplace/$listingId'
+      preLoaderRoute: typeof ShellMarketplaceListingIdRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/marketplace/new': {
+      id: '/_shell/marketplace/new'
+      path: '/marketplace/new'
+      fullPath: '/marketplace/new'
+      preLoaderRoute: typeof ShellMarketplaceNewRouteImport
+      parentRoute: typeof ShellRoute
+    }
     '/_shell/passport/': {
       id: '/_shell/passport/'
       path: '/passport'
@@ -470,8 +528,11 @@ interface ShellRouteChildren {
   ShellSettingsRoute: typeof ShellSettingsRoute
   ShellAnalysisProductIdRoute: typeof ShellAnalysisProductIdRoute
   ShellFuturescoreProductIdRoute: typeof ShellFuturescoreProductIdRoute
+  ShellMarketplaceListingIdRoute: typeof ShellMarketplaceListingIdRoute
+  ShellMarketplaceNewRoute: typeof ShellMarketplaceNewRoute
   ShellPassportProductIdRoute: typeof ShellPassportProductIdRoute
   ShellRecommendationProductIdRoute: typeof ShellRecommendationProductIdRoute
+  ShellMarketplaceIndexRoute: typeof ShellMarketplaceIndexRoute
   ShellPassportIndexRoute: typeof ShellPassportIndexRoute
 }
 
@@ -485,8 +546,11 @@ const ShellRouteChildren: ShellRouteChildren = {
   ShellSettingsRoute: ShellSettingsRoute,
   ShellAnalysisProductIdRoute: ShellAnalysisProductIdRoute,
   ShellFuturescoreProductIdRoute: ShellFuturescoreProductIdRoute,
+  ShellMarketplaceListingIdRoute: ShellMarketplaceListingIdRoute,
+  ShellMarketplaceNewRoute: ShellMarketplaceNewRoute,
   ShellPassportProductIdRoute: ShellPassportProductIdRoute,
   ShellRecommendationProductIdRoute: ShellRecommendationProductIdRoute,
+  ShellMarketplaceIndexRoute: ShellMarketplaceIndexRoute,
   ShellPassportIndexRoute: ShellPassportIndexRoute,
 }
 

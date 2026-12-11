@@ -17,7 +17,6 @@ import {
   type ServiceRequest,
 } from "@/lib/models";
 import { createCloudRepo } from "./cloud-repo";
-import { DEMO_LISTINGS } from "./demo";
 import { localRepo } from "./local-repo";
 import type { Repo, Row, TableName } from "./repo";
 import { buildSampleProducts } from "./samples";
@@ -50,7 +49,8 @@ export function useStore() {
   const saved = useTable<SavedListing>(repo, scope, "saved_listings", ready);
   const messages = useTable<ListingMessage>(repo, scope, "listing_messages", ready);
 
-  const listings = useMemo(() => [...(ownListings.data ?? EMPTY), ...DEMO_LISTINGS], [ownListings.data]);
+  // Only listings saved by members (or by this guest on this device): no built-in sample listings.
+  const listings: Listing[] = ownListings.data ?? EMPTY;
 
   const actions = useMemo(() => {
     const refresh = (...tables: TableName[]) =>

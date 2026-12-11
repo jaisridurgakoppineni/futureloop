@@ -1,34 +1,7 @@
-// Sample directory content. None of these sellers, shops or organisations are real partners:
+// Sample directory content. None of these shops or organisations are real partners:
 // every card built from this file is labelled "Sample" in the interface.
 
-import booksAsset from "@/assets/books.jpg.asset.json";
-import chairAsset from "@/assets/chair.jpg.asset.json";
-import clothesAsset from "@/assets/clothes.jpg.asset.json";
-import laptopAsset from "@/assets/laptop.jpg.asset.json";
-import mixerAsset from "@/assets/mixer.jpg.asset.json";
-import phoneAsset from "@/assets/phone.jpg.asset.json";
-import tableAsset from "@/assets/table.jpg.asset.json";
-import type { Category, Listing } from "@/lib/models";
-
-const demoListing = (l: Omit<Listing, "userId" | "productId" | "shareId" | "isDemo" | "createdAt" | "hasPassport">): Listing => ({
-  ...l,
-  userId: null,
-  productId: null,
-  shareId: null,
-  hasPassport: false,
-  isDemo: true,
-  createdAt: "2026-11-20T09:00:00.000Z",
-});
-
-export const DEMO_LISTINGS: Listing[] = [
-  demoListing({ id: "demo-laptop", type: "sale", name: "15-inch laptop, 8 GB RAM", category: "Laptops", description: "Used for college work for three years. New battery fitted this year. Charger included.", price: 14500, condition: "Good", location: "Hyderabad", imageUrl: laptopAsset.url, sellerName: "Sample seller · Anika" }),
-  demoListing({ id: "demo-phone", type: "sale", name: "Android smartphone, 128 GB", category: "Mobile Phones", description: "Works well, light scratches on the back. Comes with box and cable.", price: 6500, condition: "Good", location: "Bengaluru", imageUrl: phoneAsset.url, sellerName: "Sample seller · Rohan" }),
-  demoListing({ id: "demo-table", type: "sale", name: "Teak study table with drawer", category: "Furniture", description: "Solid wood table, 4 ft wide. A few surface scratches.", price: 1800, condition: "Good", location: "Vijayawada", imageUrl: tableAsset.url, sellerName: "Sample seller · Meera" }),
-  demoListing({ id: "demo-books", type: "donation", name: "Class 12 science textbooks", category: "Books", description: "Full set, some pencil notes. Free to a student who needs them.", price: 0, condition: "Good", location: "Vijayawada", imageUrl: booksAsset.url, sellerName: "Sample donor · Kiran" }),
-  demoListing({ id: "demo-chair", type: "rent", name: "Mesh office chair", category: "Furniture", description: "Adjustable height and armrests. Available month to month.", price: 250, condition: "Good", location: "Hyderabad", imageUrl: chairAsset.url, sellerName: "Sample owner · Farah" }),
-  demoListing({ id: "demo-mixer", type: "sale", name: "Mixer grinder, 500 W", category: "Home Appliances", description: "One steel jar. Motor serviced last year, runs fine.", price: 900, condition: "Fair", location: "Chennai", imageUrl: mixerAsset.url, sellerName: "Sample seller · Lakshmi" }),
-  demoListing({ id: "demo-clothes", type: "donation", name: "Cotton kurtas and shirts (bundle of 8)", category: "Clothes", description: "Washed and folded, sizes M and L.", price: 0, condition: "Good", location: "Bengaluru", imageUrl: clothesAsset.url, sellerName: "Sample donor · Dev" }),
-];
+import type { Category } from "@/lib/models";
 
 export interface Provider {
   id: string;
